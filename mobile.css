@@ -1,0 +1,236 @@
+/* Touch controls and compact viewports. Keep the 3D canvas edge to edge. */
+:root {
+  --safe-l: max(14px, env(safe-area-inset-left));
+  --safe-r: max(14px, env(safe-area-inset-right));
+  --safe-t: max(10px, env(safe-area-inset-top));
+  --safe-b: max(14px, env(safe-area-inset-bottom));
+}
+.touch-help, #touch-pad[hidden], #touch-pad:not(.manual) [data-drive="gas"],
+.touch-device .controls-list {display:none}
+.touch-device .touch-help {display:grid;gap:12px;line-height:1.4;color:#eaf2ff}
+.touch-help b {color:var(--cyan);margin-right:4px}
+.touch-device {overscroll-behavior:none;-webkit-touch-callout:none;-webkit-text-size-adjust:100%}
+.touch-device button,.touch-device label {touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.touch-device #game-container,.touch-device #touch-pad,.touch-device #touch-pad button {touch-action:none}
+.touch-device #hud {--key:clamp(62px,min(11vw,18vh),90px)}
+#touch-pad {position:absolute;inset:0;pointer-events:none;z-index:5}
+.steering,.pedals {position:absolute;bottom:var(--safe-b);display:flex;gap:10px;align-items:flex-end}
+.steering {left:var(--safe-l)}
+.pedals {right:var(--safe-r)}
+#touch-pad button {
+  pointer-events:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  width:var(--key);height:var(--key);gap:3px;border:1.5px solid #ceeaff99;border-radius:22%;
+  background:linear-gradient(#182d47b8,#050e20df);color:#fff;font:800 11px/1 'Segoe UI',sans-serif;
+  letter-spacing:.7px;box-shadow:0 3px 12px #0005,inset 0 1px #ffffff30;
+  -webkit-user-select:none;user-select:none;outline-offset:2px
+}
+#touch-pad svg {width:39%;height:39%;stroke:currentColor;stroke-width:3.4;fill:none;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+#touch-pad .steering svg {width:57%;height:57%}
+#touch-pad [data-drive=boost] {background:linear-gradient(#1cdbffdf,#0367b6ed);border-color:#9ef9ff}
+#touch-pad [data-drive=boost] svg {stroke-width:1.5;fill:white}
+#touch-pad.charged [data-drive=boost] {background:linear-gradient(#ff58d7,#a00685);border-color:white}
+#touch-pad [data-drive=gas] {border-color:#a6ffcc;color:#b7ffdb}
+#touch-pad [data-drive=brake] {border-color:#ffc185;color:#ffcb83}
+#touch-pad.manual [data-drive=boost] {position:absolute;bottom:calc(var(--key) + 10px);right:0}
+#touch-pad button.pressed {background:#fff;color:#082339;box-shadow:0 0 16px #4ae3ff88;transform:scale(.95)}
+#touch-pad button.pressed svg {fill:none}
+#touch-pad [data-drive=boost].pressed svg {fill:#006cbf}
+.touch-device #hud .hud-tr {zoom:1;right:var(--safe-r);top:var(--safe-t);gap:4px}
+.touch-device .hud-icon-btn {width:44px;height:44px;clip-path:none;border-radius:10px}
+.touch-device #hud .hud-tl {zoom:1;left:var(--safe-l);top:var(--safe-t);width:104px}
+.touch-device #hud .hud-br {zoom:1;right:var(--safe-r);bottom:calc(var(--safe-b) + var(--key) + 14px)}
+.touch-device #touch-pad.manual ~ .hud-br {right:calc(var(--safe-r) + var(--key) + 12px)}
+.touch-device #hud .hud-bl {zoom:1;left:var(--safe-l);bottom:calc(var(--safe-b) + var(--key) + 10px)}
+.touch-device #hud .hud-tc {top:var(--safe-t);width:min(35vw,360px)}
+.touch-device .hud-pos-num {font-size:44px}
+.touch-device .hud-pos-tot {font-size:20px}
+.touch-device #hud .hud-pos-card {gap:3px}
+.touch-device #hud .speedo-cluster {width:130px;height:80px}
+.touch-device #hud-speed {font-size:49px}
+.touch-device .speed-kmh {font-size:11px}
+.touch-device .gear-pill {display:none}
+.touch-device #radar {width:96px}
+.touch-device #event-feed {top:calc(var(--safe-t) + 68px);width:85vw;pointer-events:none}
+.touch-device .feed-banner {padding:4px 13px}
+.touch-device .feed-banner span {font-size:17px;letter-spacing:1px}
+.touch-device .feed-wrap:nth-last-child(n+3) {display:none}
+.touch-device .shockwave-prompt {text-align:center;font-size:12px;letter-spacing:1px}
+.touch-device #pause-screen {pointer-events:auto}
+.touch-device .util-clean-btn {width:44px;height:44px;display:grid;place-items:center}
+.touch-device .util-clean-btn svg {width:23px;height:23px}
+.touch-device #close-controls-btn {width:44px;height:44px}
+.touch-device .switch-row {min-height:44px}
+
+@media(max-width:1024px),(max-height:620px) {
+  .screen {padding:var(--safe-t) var(--safe-r) var(--safe-b) var(--safe-l)}
+  .garage-top {align-items:center}
+  .top-utility {gap:2px}
+  .logo-block {gap:5px}
+  .logo-apex,.logo-nitro {font-size:clamp(23px,4.7vw,42px)}
+  .logo-chevrons,.quality-control #render-size,.rank-white-badge {display:none}
+  .quality-control {font-size:0;padding:0;gap:0;background:none;border:0}
+  #quality {font-size:14px;height:42px;max-width:108px;border-radius:8px}
+  .garage-spec-panel {zoom:1;width:min(32vw,250px);padding:0}
+  .model-name {font-size:clamp(32px,5vw,50px)}
+  .car-class-tag,.livery-label {font-size:11px;letter-spacing:1.3px}
+  .livery-swatches {gap:10px;padding-left:6px}
+  .swatch-btn {width:clamp(32px,5vw,46px);height:38px}
+  .garage-cta-wrap {gap:5px}
+  .cta-play-btn {min-height:48px;font-size:20px;min-width:180px;padding:9px 32px}
+  .next-event-tag {font-size:11px;letter-spacing:1px}
+  .mini-modal {inset:calc(var(--safe-t) + 48px) var(--safe-r) auto auto;width:min(340px,calc(100vw - var(--safe-l) - var(--safe-r)));max-height:calc(100% - var(--safe-t) - var(--safe-b) - 48px);overflow-y:auto;padding:10px 16px}
+  .mini-modal-head {margin:0}
+  #track-screen,#finish-screen,#pause-screen {overflow-y:auto;pointer-events:auto;overscroll-behavior:contain;touch-action:pan-y}
+  .track-top-right,.season-pill,.detail-slashes,.rec-rank,.minimap-stage,.track-reward-bar,.toggle-tab-label {display:none}
+  .track-header-title {font-size:19px;letter-spacing:2px}
+  .track-header-bracket {width:120px}
+  .back-skew-btn {min-height:44px;padding:6px 17px}
+  .track-layout {zoom:1;overflow:visible;min-height:auto;flex:none;grid-template-columns:minmax(210px,40%) 1fr;gap:16px;align-items:stretch;margin:auto 0;padding:8px 0}
+  .track-list {gap:7px}
+  .track-card {height:clamp(57px,15vh,95px)}
+  .track-card-content {padding:6px 10px;justify-content:center}
+  .track-card h3 {font-size:clamp(14px,2vw,19px);letter-spacing:.4px}
+  .track-card-sub {font-size:10px;letter-spacing:1px}
+  .track-card.active .selected-pill {font-size:0;padding:0;background:none}
+  .track-card.active .selected-pill:after {content:'✓';font-size:18px;color:var(--cyan)}
+  .track-card.active {transform:none}
+  .track-detail-panel {padding:12px;gap:8px;justify-content:space-between}
+  .detail-header {padding-bottom:6px}
+  .detail-header h2 {font-size:23px;letter-spacing:1px}
+  .detail-sub {font-size:11px;letter-spacing:1px}
+  .detail-body {display:block}
+  .detail-specs {display:grid;grid-template-columns:1fr 1fr;gap:4px}
+  .spec-item {padding:5px;gap:4px}
+  .spec-icon,.diff-dots,.toggle-sep {display:none}
+  .spec-k {font-size:9px;letter-spacing:1px}
+  .spec-item strong {font-size:13px;letter-spacing:0}
+  .detail-toggles {padding:0 5px}
+  .toggle-pair {gap:5px;justify-content:space-between}
+  .switch-row {font-size:11px;gap:5px;letter-spacing:0}
+  .detail-footer {padding:0}
+  .cta-start-btn {width:100%;min-height:48px;padding:8px 10px}
+  .cta-start-main {font-size:19px}
+  .pause-panel {padding:14px 18px;margin:auto;max-width:100%}
+  .pause-panel h2 {font-size:24px;margin-bottom:10px}
+  .pause-actions {gap:7px}
+  .pause-actions button {min-height:45px;padding:8px 14px;font-size:17px}
+  #finish-screen {gap:14px;justify-content:flex-start;background:#060f1ed4}
+  .finish-profile-bar,.trophy-svg,.f-icon,.f-stat-badge,.f-stat-sub {display:none}
+  .victory-headline {font-size:40px}
+  .victory-circuit,.victory-sub-pill {font-size:12px;letter-spacing:1.3px}
+  .finish-main {zoom:1;gap:12px;flex-direction:row;align-items:stretch}
+  .leaderboard-panel {flex:1;min-width:0}
+  .lb-row {grid-template-columns:22px minmax(0,1fr) 66px 62px;padding:7px 9px}
+  .lb-name,.lb-time,.lb-delta,.lb-pos {font-size:12px;letter-spacing:0}
+  .lb-row.is-player .lb-delta {padding:2px}
+  .finish-stats-col {width:25%;gap:6px}
+  .f-stat-tile {padding:6px 12px;flex:1}
+  .f-stat-lbl {font-size:10px;letter-spacing:.7px}
+  .f-stat-tile strong {font-size:20px}
+  .finish-footer {flex-shrink:0;gap:8px}
+  .finish-footer button {min-width:0;font-size:16px;padding:8px 12px;min-height:46px;flex:1;letter-spacing:1px}
+}
+@media(max-height:540px) {
+  .garage-spec-panel .stat-bars,.spec-divider,.gear-pill,#frame-meter {display:none}
+  .livery-section {margin-top:10px;padding-top:9px}
+  .touch-device #radar {display:none}
+  .touch-device #hud .hud-tl {width:82px;gap:2px}
+  .touch-device .hud-timer-card,.touch-device .hud-prog-top {font-size:13px}
+  .touch-device #hud .speedo-cluster {width:94px;height:54px}
+  .touch-device .rpm-svg {display:none}
+  .touch-device #hud-speed {font-size:40px}
+  .touch-device #event-feed {top:calc(var(--safe-t) + 56px)}
+  .touch-device .n-seg {height:8px}
+  .touch-device .nitro-title-row {gap:6px}
+  .touch-device #nitro-mode-label {font-size:12px}
+  .touch-device .hud-status-stack {max-width:160px}
+  .touch-device .live-chip {font-size:11px;letter-spacing:.5px;padding:4px 10px}
+  .touch-device #hud {--key:clamp(52px,min(10vw,18vh),78px)}
+}
+@media(max-width:620px) and (orientation:portrait) {
+  #track-screen {justify-content:flex-start}
+  .track-layout {grid-template-columns:1fr;gap:12px;margin:auto 0}
+  .track-list {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .track-card {height:clamp(78px,13vh,122px)}
+  .track-card .selected-pill {position:absolute;top:3px;right:6px}
+  .track-card-content {justify-content:flex-end;padding:8px}
+  .track-card h3 {font-size:15px;line-height:1.1}
+  .track-card-sub {letter-spacing:0;font-size:10px}
+  .track-card-top {gap:0}
+  .finish-main {flex-direction:column}
+  .finish-stats-col {display:grid;grid-template-columns:1fr 1fr;width:100%}
+  .touch-device #hud .hud-tr {gap:1px}
+  .touch-device #hud .hud-tc {top:calc(var(--safe-t) + 75px);width:63vw}
+  .touch-device #hud .hud-tl {gap:2px;width:86px}
+  .touch-device .hud-prog-top,.touch-device .hud-timer-card {font-size:13px}
+  .touch-device #hud .hud-br {top:calc(var(--safe-t) + 48px);bottom:auto;right:var(--safe-r)}
+  .touch-device #hud .speedo-cluster {height:36px;width:100px}
+  .touch-device .speed-box {flex-direction:row;gap:6px;align-items:baseline}
+  .touch-device #hud-speed {font-size:35px}
+  .touch-device .speed-kmh {font-size:9px;letter-spacing:0}
+  .touch-device .rpm-svg,#frame-meter {display:none}
+  .touch-device #hud {--key:clamp(52px,18vw,76px)}
+  .steering,.pedals {gap:7px}
+  .touch-device #event-feed {top:calc(var(--safe-t) + 139px)}
+  .touch-device .feed-banner span {font-size:14px}
+  .touch-device .hud-status-stack {max-width:54vw}
+  .touch-device .live-chip {font-size:12px;letter-spacing:.5px}
+  .touch-device #radar {width:80px}
+}
+@media(max-aspect-ratio: 11/10) {
+  #garage-screen,.daylight #garage-screen {background:linear-gradient(#041124a8,transparent 36%,transparent 63%,#041124cf)}
+  .garage-spec-panel {margin:0 auto auto;text-align:center;width:100%;padding-top:4vh}
+  .model-name {font-size:clamp(42px,8vw,66px)}
+  .garage-spec-panel .stat-bars,.spec-divider {display:none}
+  .garage-cta-wrap {align-self:center;align-items:center;margin-bottom:2vh}
+  .garage-spec-panel .livery-section {position:fixed;left:0;right:0;bottom:calc(var(--safe-b) + 11vh + 70px);padding:0;margin:0;border:0}
+  .livery-swatches {justify-content:center;gap:15px}
+  .livery-label {color:white;text-shadow:0 2px 5px #000}
+  .swatch-btn {width:46px;height:40px}
+  .next-event-tag {text-align:center}
+  .cta-play-btn {min-width:230px}
+  .finish-footer button {min-width:0}
+}
+@media(max-width:365px) {
+  .logo-apex,.logo-nitro {font-size:19px}
+  #quality {max-width:78px;font-size:12px}
+  .garage-spec-panel {padding-top:2vh}
+  .garage-spec-panel .livery-section {bottom:calc(var(--safe-b) + 10vh + 72px)}
+  .switch-row {font-size:10px}
+}
+
+@media(orientation:landscape) and (max-height:455px) {
+  #finish-screen {gap:6px}
+  .victory-sub-pill,.victory-circuit {display:none}
+  .victory-headline {font-size:29px}
+  .lb-head {padding:4px 12px;margin-bottom:0;font-size:13px}
+  .lb-row {padding:5px 10px}
+  .f-stat-tile {padding:3px 11px}
+  .f-stat-tile strong {font-size:17px}
+  .track-layout {padding:4px 0}
+  .track-card {height:clamp(48px,14.8vh,70px)}
+  .track-detail-panel {gap:5px;padding:9px}
+  .detail-header h2 {font-size:20px}
+  .detail-sub,.spec-k {display:none}
+  .spec-item {min-height:24px}
+  .spec-item strong {font-size:12px}
+}
+@media(orientation:landscape) and (max-height:350px) {
+  .lb-head {display:none}
+  .finish-footer button {min-height:44px}
+  .track-layout {gap:10px}
+  .track-header-title {font-size:16px}
+  .track-card h3 {font-size:13px}
+  .switch-row {font-size:10px}
+  .touch-device #hud .hud-tc {width:32vw}
+  .touch-device .hud-icon-btn {width:42px}
+  .touch-device #touch-pad.manual ~ .hud-br {right:calc(var(--safe-r) + var(--key) + 6px)}
+  .touch-device #hud-speed {font-size:29px}
+}
+@media(max-height:710px) and (orientation:portrait) {
+  .garage-spec-panel .livery-section {bottom:calc(var(--safe-b) + 10vh + 62px)}
+  .garage-cta-wrap {margin-bottom:1vh}
+}
+@media(max-width:360px) and (orientation:portrait){
+  .touch-device #hud .hud-tc {top:calc(var(--safe-t) + 90px)}
+}

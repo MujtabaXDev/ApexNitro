@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#091322" />
+  <title>APEX NITRO — Neon Bay Legends</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="mobile.css" />
+</head>
+<body>
+  <!-- Live 3D Three.js Viewport -->
+  <div id="game-container"></div>
+
+  <!-- Full-Screen VFX Overlays -->
+  <div id="vignette"></div>
+  <div id="speed-lines"></div>
+  <div id="shockwave-aura"></div>
+  <div id="shockwave-flash"></div>
+
+  <!-- =========================================================================
+       SCREEN 1: GARAGE / MAIN MENU (100% Matched to Mockup 1)
+       ========================================================================= -->
+  <section id="garage-screen" class="screen">
+    <!-- Top-Right Tech Frame Accent Line -->
+    <div class="garage-tr-frame"></div>
+
+    <!-- Top Bar -->
+    <div class="garage-top">
+      <div class="logo-block">
+        <div class="logo-row-1">
+          <span class="logo-apex">APEX</span>
+          <span class="logo-chevrons">
+            <svg viewBox="0 0 64 42" fill="none">
+              <path d="M4 5 L22 21 L4 37" stroke="#00f0ff" stroke-width="6.5" stroke-linecap="square"/>
+              <path d="M22 5 L40 21 L22 37" stroke="#6ef7ff" stroke-width="6.5" stroke-linecap="square"/>
+              <path d="M40 5 L58 21 L40 37" stroke="#ffffff" stroke-width="6.5" stroke-linecap="square"/>
+            </svg>
+          </span>
+        </div>
+        <div class="logo-nitro">NITRO</div>
+        <div class="logo-sub">ORBITAL SERIES</div>
+      </div>
+
+      <div class="top-utility">
+        <label class="quality-control">GRAPHICS <select id="quality" aria-label="Graphics quality">
+          <option value="auto" selected>Auto</option><option value="fast">Performance</option><option value="native">Native</option>
+          <option value="high">High</option><option value="ultra">Ultra</option>
+        </select><span id="render-size"></span></label>
+        <button aria-label="Toggle audio" id="garage-sound-btn" class="util-clean-btn" title="Toggle Audio">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
+          </svg>
+        </button>
+        <button aria-label="Driving controls" id="garage-controls-btn" class="util-clean-btn" title="Controls & Settings">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M19.14 12.94c.04-.31.06-.63.06-.94 0-.31-.02-.63-.06-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.49.49 0 0 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.04.31-.06.63-.06.94s.02.63.06.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6A3.6 3.6 0 1 1 12 8.4a3.6 3.6 0 0 1 0 7.2z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Left Floating Frosted Spec Panel -->
+    <aside class="garage-spec-panel">
+      <div class="corner-accent tl"></div>
+      <div class="corner-accent br"></div>
+
+      <div class="model-name">VELA <em>R</em></div>
+      <div class="car-class-tag" id="spec-class">S-CLASS // HYPERCAR</div>
+      <div class="rank-white-badge">
+        <span class="rank-evo">RANK</span>
+        <span id="spec-rank" class="rank-num">4,210</span>
+      </div>
+      <div class="spec-divider"></div>
+
+      <div class="stat-bars">
+        <div class="stat-row">
+          <div class="stat-head"><span>TOP SPEED</span><strong id="val-speed">425 KM/H</strong></div>
+          <div class="stat-track"><div class="stat-fill" id="bar-speed" style="width: 82%;"></div></div>
+        </div>
+        <div class="stat-row">
+          <div class="stat-head"><span>ACCELERATION</span><strong id="val-accel">1.9 S</strong></div>
+          <div class="stat-track"><div class="stat-fill" id="bar-accel" style="width: 86%;"></div></div>
+        </div>
+        <div class="stat-row">
+          <div class="stat-head"><span>HANDLING</span><strong id="val-hand">1.48 G</strong></div>
+          <div class="stat-track"><div class="stat-fill" id="bar-hand" style="width: 72%;"></div></div>
+        </div>
+        <div class="stat-row">
+          <div class="stat-head"><span>NITRO</span><strong id="val-nitro">452 KM/H</strong></div>
+          <div class="stat-track"><div class="stat-fill" id="bar-nitro" style="width: 80%;"></div></div>
+        </div>
+      </div>
+
+      <div class="livery-section">
+        <div class="livery-label">LIVERY COLORS</div>
+        <div class="livery-swatches" id="livery-swatches">
+          <button class="swatch-btn" data-livery="cyber" title="Solar Flare" style="--c1:#ff2400; --c2:#ff7024;"></button>
+          <button class="swatch-btn active" data-livery="cyan" title="Electric Cyan" style="--c1:#00c8e8; --c2:#00f2ff;"></button>
+          <button class="swatch-btn" data-livery="venom" title="Neon Magenta" style="--c1:#cc14b8; --c2:#ff3be0;"></button>
+          <button class="swatch-btn" data-livery="arctic" title="Brushed Titanium" style="--c1:#9ba7b8; --c2:#edf3fa;"></button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Bottom Right Play CTA -->
+    <div class="garage-cta-wrap">
+      <div class="next-event-tag">NEXT EVENT: <span id="garage-event-name">BAY SHORE OVERDRIVE</span></div>
+      <button id="open-track-select-btn" class="cta-play-btn">
+        <span>PLAY RACE</span>
+        <span class="cta-play-arrows">&#10140;</span>
+      </button>
+    </div>
+
+    <!-- Compact Controls Popover -->
+    <div id="controls-modal" class="mini-modal hidden">
+      <div class="mini-modal-head">
+        <span>DRIVING CONTROLS</span>
+        <button id="close-controls-btn">&times;</button>
+      </div>
+      <div class="touch-help">
+        <p><b>Steer</b> Hold either arrow or slide between them.</p>
+        <p><b>Drift</b> Hold the brake while steering. Hold it at takeoff to spin.</p>
+        <p><b>Nitro</b> Hold to boost. Tap at 95% charge for a shockwave.</p>
+        <p><b>Gas</b> Turn off auto-accelerate on the track screen for a gas pedal.</p>
+      </div>
+      <div class="controls-list">
+        <div><kbd>W</kbd> / <kbd>&uarr;</kbd> <span>Accelerate</span></div>
+        <div><kbd>A</kbd><kbd>D</kbd> / <kbd>&larr;</kbd><kbd>&rarr;</kbd> <span>Steer</span></div>
+        <div><kbd>SHIFT</kbd> / <kbd>S</kbd> <span>Drift &amp; Charge Nitro</span></div>
+        <div><kbd>SPACE</kbd> <span>Nitro / Shockwave (at 95%+)</span></div>
+        <div><kbd>RAMP</kbd><span>Barrel roll at speed</span></div>
+        <div><kbd>SHIFT</kbd><span>Flat spin at takeoff</span></div>
+        <div><kbd>C</kbd> <span>Camera Angle</span></div>
+        <div><kbd>ESC</kbd> / <kbd>P</kbd> <span>Pause Race</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       SCREEN 2: TRACK SELECTION (100% Matched to Mockup 2)
+       ========================================================================= -->
+  <section id="track-screen" class="screen hidden">
+    <header class="track-top-bar">
+      <div class="track-top-left">
+        <button id="back-to-garage-btn" class="back-skew-btn">&lsaquo; BACK</button>
+        <div class="season-pill">
+          <small>SEASON 1: NEON HORIZONS</small>
+          <strong>EVENT 05: COASTAL CUP</strong>
+        </div>
+      </div>
+
+      <div class="track-header-wrap">
+        <div class="track-header-title">TRACK SELECTION</div>
+        <div class="track-header-bracket"></div>
+      </div>
+
+      <div class="track-top-right">SOLO &nbsp; / &nbsp; 6 DRIVERS</div>
+    </header>
+
+    <div class="track-layout">
+      <!-- Left: 3 Slanted Track Cards -->
+      <div class="track-list" id="track-list">
+        <button class="track-card active" data-track="drive">
+          <div class="track-card-bg drive-bg"></div>
+          <div class="track-card-content">
+            <div class="track-card-top">
+              <div><h3>PALM DRIVE</h3><p class="track-card-sub">4.6 KM &bull; CLEAR SKIES</p></div>
+              <span class="selected-pill">SELECTED</span>
+            </div>
+            <div class="track-reward-bar">DOWNTOWN &nbsp; / &nbsp; MIDDAY</div>
+          </div>
+        </button>
+        <button class="track-card" data-track="sunset">
+          <div class="track-card-bg sunset-bg"></div>
+          <div class="track-card-content">
+            <div class="track-card-top">
+              <div>
+                <h3>SUNSET BOULEVARD</h3>
+                <p class="track-card-sub">4.2 KM &bull; TWILIGHT DUSK</p>
+              </div>
+              <span class="selected-pill">SELECTED</span>
+            </div>
+            <div class="track-reward-bar">01 &nbsp; / &nbsp; COASTAL SPRINT</div>
+          </div>
+        </button>
+
+        <button class="track-card" data-track="neonbay">
+          <div class="track-card-bg neonbay-bg"></div>
+          <div class="track-card-content">
+            <div class="track-card-top">
+              <div>
+                <h3>NEON BAY HIGHWAY</h3>
+                <p class="track-card-sub">5.5 KM &bull; NIGHT RAIN</p>
+              </div>
+              <span class="selected-pill">SELECTED</span>
+            </div>
+            <div class="track-reward-bar">02 &nbsp; / &nbsp; HARBOR RUN</div>
+          </div>
+        </button>
+
+        <button class="track-card" data-track="marina">
+          <div class="track-card-bg marina-bg"></div>
+          <div class="track-card-content">
+            <div class="track-card-top">
+              <div>
+                <h3>MARINA BAY CIRCUIT</h3>
+                <p class="track-card-sub">6.1 KM &bull; MIDNIGHT STORM</p>
+              </div>
+              <span class="selected-pill">SELECTED</span>
+            </div>
+            <div class="track-reward-bar">03 &nbsp; / &nbsp; CITY SPRINT</div>
+          </div>
+        </button>
+      </div>
+
+      <!-- Right: Large Chamfered Preview Panel -->
+      <div class="track-detail-panel">
+        <div class="detail-top-accent"></div>
+
+        <div class="detail-header">
+          <div>
+            <h2 id="detail-title">NEON BAY HIGHWAY</h2>
+            <div id="detail-sub" class="detail-sub">COASTAL CIRCUIT &bull; NIGHT RAIN</div>
+          </div>
+          <div class="detail-slashes"><span>///</span><div class="detail-bar-fade"></div></div>
+        </div>
+
+        <div class="detail-body">
+          <!-- Vector Circuit Minimap -->
+          <div class="minimap-stage">
+            <svg id="circuit-svg" viewBox="0 0 340 230" fill="none">
+              <defs>
+                <filter id="neonGlow" x="-30%" y="-30%" width="160%" height="160%">
+                  <feGaussianBlur stdDeviation="6" result="blur" />
+                  <feMerge>
+                    <feMergeNode in="blur" />
+                    <feMergeNode in="SourceGraphic" />
+                  </feMerge>
+                </filter>
+              </defs>
+              <!-- Subtle city blocks silhouette -->
+              <g fill="rgba(0,229,255,0.04)" stroke="rgba(0,229,255,0.09)" stroke-width="1">
+                <rect x="20" y="20" width="54" height="36" rx="3"/>
+                <rect x="88" y="16" width="66" height="28" rx="3"/>
+                <rect x="24" y="154" width="48" height="44" rx="3"/>
+                <rect x="248" y="142" width="68" height="52" rx="3"/>
+                <line x1="0" y1="76" x2="340" y2="76"/>
+                <line x1="0" y1="152" x2="340" y2="152"/>
+                <line x1="115" y1="0" x2="115" y2="230"/>
+                <line x1="230" y1="0" x2="230" y2="230"/>
+              </g>
+              <path id="circuit-path-glow" d="M 52 178 C 28 154, 44 120, 78 106 C 102 96, 98 58, 138 54 C 178 50, 192 74, 224 56 C 260 36, 298 52, 286 88 C 276 122, 228 136, 186 162 C 146 186, 80 206, 52 178 Z" stroke="#00e5ff" stroke-width="14" stroke-linecap="round" opacity="0.28" filter="url(#neonGlow)" />
+              <path id="circuit-path-mid" d="M 52 178 C 28 154, 44 120, 78 106 C 102 96, 98 58, 138 54 C 178 50, 192 74, 224 56 C 260 36, 298 52, 286 88 C 276 122, 228 136, 186 162 C 146 186, 80 206, 52 178 Z" stroke="#00e5ff" stroke-width="7" stroke-linecap="round" opacity="0.7" />
+              <path id="circuit-path-core" d="M 52 178 C 28 154, 44 120, 78 106 C 102 96, 98 58, 138 54 C 178 50, 192 74, 224 56 C 260 36, 298 52, 286 88 C 276 122, 228 136, 186 162 C 146 186, 80 206, 52 178 Z" stroke="#d8fcff" stroke-width="2.5" stroke-linecap="round" />
+              <!-- Checkered Start/Finish marker -->
+              <g transform="translate(154, 152) rotate(-30)">
+                <rect x="-8" y="-12" width="16" height="24" fill="#0d1626" stroke="#00f0ff" stroke-width="1.5"/>
+                <rect x="-8" y="-12" width="8" height="8" fill="#fff"/>
+                <rect x="0" y="-4" width="8" height="8" fill="#fff"/>
+                <rect x="-8" y="4" width="8" height="8" fill="#fff"/>
+              </g>
+            </svg>
+            <div class="minimap-caption">
+              <strong id="map-dist-label">5.5 KM</strong>
+              <span>COURSE PREVIEW</span>
+            </div>
+          </div>
+
+          <!-- Specs Column with Cyan Icons -->
+          <div class="detail-specs">
+            <div class="spec-item">
+              <div class="spec-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg>
+              </div>
+              <div>
+                <span class="spec-k">DISTANCE:</span>
+                <strong id="spec-dist">5.5 KM</strong>
+              </div>
+            </div>
+            <div class="spec-item">
+              <div class="spec-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
+              </div>
+              <div>
+                <span class="spec-k">RACERS:</span>
+                <strong>6</strong>
+              </div>
+            </div>
+            <div class="spec-item">
+              <div class="spec-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 16.58A5 5 0 0 0 18 7h-1.26A8 8 0 1 0 4 15.25"/><line x1="8" y1="16" x2="8" y2="21"/><line x1="12" y1="18" x2="12" y2="23"/><line x1="16" y1="16" x2="16" y2="21"/></svg>
+              </div>
+              <div>
+                <span class="spec-k">CONDITIONS:</span>
+                <strong id="spec-cond">NIGHT RAIN</strong>
+              </div>
+            </div>
+            <div class="spec-item">
+              <div class="spec-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="6" y1="20" x2="6" y2="14"/><line x1="12" y1="20" x2="12" y2="9"/><line x1="18" y1="20" x2="18" y2="4"/></svg>
+              </div>
+              <div>
+                <span class="spec-k">DIFFICULTY:</span>
+                <div class="diff-row">
+                  <strong id="spec-diff">HARD</strong>
+                  <span class="diff-dots" id="diff-dots"><i></i><i></i><i class="dim"></i></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Toggle Switches Box -->
+        <div class="detail-toggles">
+          <div class="toggle-tab-label">DRIVING OPTIONS</div>
+          <div class="toggle-pair">
+            <label class="switch-row">
+              <span>&#9656; AUTO-ACCELERATE</span>
+              <input type="checkbox" id="auto-accel-toggle" checked />
+              <span class="switch-ui"></span>
+            </label>
+            <div class="toggle-sep"></div>
+            <label class="switch-row">
+              <span>AUDIO</span>
+              <input type="checkbox" id="sound-toggle-menu" checked />
+              <span class="switch-ui"></span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="detail-footer">
+          <div class="rec-rank">
+            <div class="rec-car-box">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM6.5 16c-.83 0-1.5-.67-1.5-1.5S5.67 13 6.5 13s1.5.67 1.5 1.5S7.33 16 6.5 16zm11 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM5 11l1.5-4.5h11L19 11H5z"/></svg>
+              <span>CLASS S</span>
+            </div>
+            <div>
+              <small>RECOMMENDED RANK:</small>
+              <strong id="rec-rank-val">1,920</strong>
+            </div>
+          </div>
+          <button id="start-race-btn" class="cta-start-btn">
+            <div class="cta-start-main">&raquo;&nbsp; START RACE &nbsp;&raquo;</div>
+            
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COUNTDOWN -->
+  <div id="countdown-overlay" class="hidden">
+    <div id="countdown-text">3</div>
+  </div>
+
+  <!-- =========================================================================
+       SCREEN 3 & 4: IN-RACE HUD (100% Matched to Mockups 3 & 4)
+       ========================================================================= -->
+  <section id="hud" class="hidden">
+    <div id="touch-pad" hidden aria-label="Driving controls" role="group">
+      <div class="steering">
+        <button data-drive="left" aria-label="Steer left">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M21 5 10 16l11 11"/></svg>
+        </button>
+        <button data-drive="right" aria-label="Steer right">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="m11 5 11 11-11 11"/></svg>
+        </button>
+      </div>
+      <div class="pedals">
+        <button data-drive="brake" aria-label="Brake and drift"><svg viewBox="0 0 36 28" aria-hidden="true"><path d="M11 24C26 16 3 13 17 4M21 24C36 16 13 13 27 4"/></svg>DRIFT</button>
+        <button data-drive="gas" aria-label="Accelerate"><svg viewBox="0 0 32 28" aria-hidden="true"><path d="m6 14 10-9 10 9M6 24l10-9 10 9"/></svg>GAS</button>
+        <button data-drive="boost" aria-label="Nitro and shockwave"><svg viewBox="0 0 28 32" aria-hidden="true"><path d="M16 1 3 18h9l-1 13 14-19h-10z"/></svg>NITRO</button>
+      </div>
+    </div>
+    <!-- Top Left: POS + Progress % + Timer -->
+    <div class="hud-tl">
+      <div class="hud-pos-card">
+        <span id="hud-pos" class="hud-pos-num">6</span>
+        <div class="hud-pos-meta">
+          <span class="hud-pos-lbl">POS</span>
+          <span class="hud-pos-tot">/6</span>
+        </div>
+      </div>
+
+      <div class="hud-prog-card">
+        <div class="hud-prog-top">
+          <span id="hud-dist">0%</span>
+          <svg class="flag-svg" viewBox="0 0 24 24" fill="currentColor"><path d="M14.4 6L14 4H5v17h2v-7h5.6l.4 2h7V6z"/></svg>
+        </div>
+        <div class="hud-prog-bar">
+          <div id="hud-progress-fill"></div>
+        </div>
+      </div>
+
+      <div class="hud-timer-card">
+        <svg class="clock-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M9 2h6"/></svg>
+        <span id="hud-timer">00:00.00</span>
+      </div>
+    </div>
+
+    <!-- Top Center: Iconic 6-Segment Slanted Nitro / Shockwave Bar -->
+    <div class="hud-tc" id="nitro-hud-wrap">
+      <div class="nitro-title-row">
+        <span class="nitro-wing left"></span>
+        <span id="nitro-mode-label">NITRO</span>
+        <span class="nitro-wing right"></span>
+      </div>
+      <div class="nitro-segments" id="nitro-segments">
+        <div class="n-seg"><div class="n-seg-fill"></div></div>
+        <div class="n-seg"><div class="n-seg-fill"></div></div>
+        <div class="n-seg"><div class="n-seg-fill"></div></div>
+        <div class="n-seg"><div class="n-seg-fill"></div></div>
+        <div class="n-seg"><div class="n-seg-fill"></div></div>
+        <div class="n-seg"><div class="n-seg-fill"></div></div>
+      </div>
+      <div id="shockwave-prompt" class="shockwave-prompt hidden">SHOCKWAVE READY &mdash; PRESS SPACE</div>
+    </div>
+
+    <!-- Top Right: Minimal Skewed Glass Camera & Pause Buttons -->
+    <div class="hud-tr">
+      <span id="frame-meter"></span>
+      <button aria-label="Toggle sound" id="mute-btn" class="hud-icon-btn" title="Mute (M)">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg>
+      </button>
+      <button aria-label="Change camera" id="cam-btn" class="hud-icon-btn" title="Camera (C)">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17 10.5V7a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3.5l4 4v-11l-4 4z"/></svg>
+      </button>
+      <button aria-label="Pause" id="pause-btn" class="hud-icon-btn" title="Pause (Esc)">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
+      </button>
+    </div>
+
+    <!-- Upper Center: Floating Angled Action Callouts + XP Sub-Pill (Mockup 4) -->
+    <div id="event-feed"></div>
+
+    <!-- Bottom Left: Mini Track Ribbon + Drift/Air Status -->
+    <div class="hud-bl">
+      <div class="hud-status-stack">
+        <div id="draft-badge" class="live-chip cyan hidden">SLIPSTREAM &nbsp; +NITRO</div>
+        <div id="drift-badge" class="live-chip amber hidden">DRIFTING &bull; +NITRO</div>
+        <div id="air-badge" class="live-chip cyan hidden">AIRTIME</div>
+      </div>
+      <canvas id="radar" width="300" height="310" aria-label="Route and nearby racers"></canvas>
+    </div>
+
+    <!-- Bottom Right: Gear Pill + Curved SVG RPM Tachometer & Digital Speedometer -->
+    <div class="hud-br" id="speed-hud-wrap">
+      <div class="gear-pill">
+        <span class="gear-lbl">GEAR</span>
+        <span id="hud-gear">1</span>
+      </div>
+
+      <div class="speedo-cluster">
+        <svg class="rpm-svg" viewBox="0 0 220 126">
+          <defs>
+            <linearGradient id="rpmGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#00e5ff" />
+              <stop offset="72%" stop-color="#38f8ff" />
+              <stop offset="92%" stop-color="#ff2bd6" />
+              <stop offset="100%" stop-color="#ff1e42" />
+            </linearGradient>
+          </defs>
+          <path d="M 12 115 Q 16 24 103 18 L 198 18" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="11" />
+          <path id="rpm-arc" d="M 12 115 Q 16 24 103 18 L 198 18" fill="none" stroke="url(#rpmGrad)" stroke-width="11" stroke-dasharray="235" stroke-dashoffset="235" />
+          <!-- Redline marker -->
+          <line x1="187" y1="11" x2="187" y2="26" stroke="#ff2644" stroke-width="3"/>
+        </svg>
+        <div class="rpm-tag">RPM</div>
+        <div class="speed-box">
+          <span id="hud-speed">0</span>
+          <span class="speed-kmh">KM/H</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAUSE OVERLAY -->
+  <section id="pause-screen" class="screen modal-dim hidden">
+    <div class="pause-panel">
+      <div class="pause-tag">RACE PAUSED</div>
+      <h2>NEON BAY CIRCUIT</h2>
+      <div class="pause-actions">
+        <button id="resume-btn" class="cta-play-btn small"><span>RESUME RACE</span></button>
+        <button id="restart-pause-btn" class="ghost-skew-btn">RESTART CIRCUIT</button>
+        <button id="menu-pause-btn" class="ghost-skew-btn">RETURN TO GARAGE</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       SCREEN 5: POST-RACE VICTORY & LEADERBOARD (100% Matched to Mockup 5)
+       ========================================================================= -->
+  <section id="finish-screen" class="screen hidden">
+    <div class="finish-top">
+      <div>
+        <div id="finish-badge" class="victory-sub-pill">VICTORY // SOLO CHAMPIONSHIP</div>
+        <div class="victory-head-row">
+          <h1 id="finish-title" class="victory-headline">1ST PLACE</h1>
+          <svg class="trophy-svg" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v1c0 2.55 1.92 4.63 4.39 4.94A5.01 5.01 0 0 0 11 15.9V19H7v2h10v-2h-4v-3.1a5.01 5.01 0 0 0 3.61-2.96C19.08 12.63 21 10.55 21 8V7c0-1.1-.9-2-2-2zM5 8V7h2v3.82C5.84 10.4 5 9.3 5 8zm14 0c0 1.3-.84 2.4-2 2.82V7h2v1z"/>
+          </svg>
+        </div>
+        <div id="finish-circuit-sub" class="victory-circuit">NEON BAY CIRCUIT COMPLETE</div>
+      </div>
+
+      <div class="finish-profile-bar">
+        <div class="fp-chip"><strong>APEX_RACER</strong> <small>// LVL 38</small></div>
+        <div class="fp-chip"><span class="coin-dot">C</span> <strong id="finish-credits">245,800</strong></div>
+        <div class="fp-chip"><span class="gem-dot">&#9670;</span> <strong>1,250</strong></div>
+      </div>
+    </div>
+
+    <div class="finish-main">
+      <!-- Left: 6-Row Leaderboard Table -->
+      <div class="leaderboard-panel">
+        <div class="lb-head">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M14.4 6L14 4H5v17h2v-7h5.6l.4 2h7V6z"/></svg>
+          <span>RESULTS // LEADERBOARD</span>
+        </div>
+        <div class="lb-rows" id="leaderboard-rows"></div>
+      </div>
+
+      <!-- Right: 4 Skewed Stat Tiles with Icons -->
+      <div class="finish-stats-col">
+        <div class="f-stat-tile highlight">
+          <div class="f-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M9 2h6"/></svg>
+          </div>
+          <div class="f-body">
+            <span class="f-stat-lbl">RACE TIME</span>
+            <strong id="res-time">01:42.358</strong>
+            <span class="f-stat-badge">NEW RECORD!</span>
+          </div>
+        </div>
+
+        <div class="f-stat-tile">
+          <div class="f-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 14l4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg>
+          </div>
+          <div class="f-body">
+            <span class="f-stat-lbl">TOP SPEED</span>
+            <strong id="res-speed">382 KM/H</strong>
+          </div>
+        </div>
+
+        <div class="f-stat-tile">
+          <div class="f-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><line x1="12" y1="2" x2="12" y2="6"/><line x1="12" y1="18" x2="12" y2="22"/><line x1="2" y1="12" x2="6" y2="12"/><line x1="18" y1="12" x2="22" y2="12"/></svg>
+          </div>
+          <div class="f-body">
+            <span class="f-stat-lbl">KNOCKDOWNS</span>
+            <strong id="res-kd">4</strong>
+            <span class="f-stat-sub" id="res-kd-sub">4 / 5 TARGETS</span>
+          </div>
+        </div>
+
+        <div class="f-stat-tile">
+          <div class="f-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 19h18"/><path d="M4 17l14-8"/><path d="M11 8l4-2 2 2"/></svg>
+          </div>
+          <div class="f-body">
+            <span class="f-stat-lbl">AIRTIME</span>
+            <strong id="res-air">4.82 s</strong>
+            <span class="f-stat-sub" id="res-jumps-sub">5 JUMPS</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="finish-footer">
+      <button id="race-again-btn" class="cta-play-btn">
+        <span>&raquo; RACE AGAIN</span>
+      </button>
+      <button id="finish-menu-btn" class="ghost-skew-btn">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM5 11l1.5-4.5h11L19 11H5z"/></svg>
+        <span>GARAGE</span>
+      </button>
+    </div>
+  </section>
+
+  <script src="vendor/three.min.js"></script>
+  <script src="vendor/CopyShader.js"></script>
+  <script src="vendor/LuminosityHighPassShader.js"></script>
+  <script src="vendor/EffectComposer.js"></script>
+  <script src="vendor/RenderPass.js"></script>
+  <script src="vendor/ShaderPass.js"></script>
+  <script src="vendor/UnrealBloomPass.js"></script>
+  <script src="vendor/FXAAShader.js"></script>
+  <script src="daylight.js"></script>
+  <script src="shops.js"></script>
+  <script src="facades.js"></script>
+  <script src="harbor.js"></script>
+  <script src="panorama.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
+
+
